@@ -2,7 +2,7 @@
 if (!isAuthenticated()) redirect('/pages/login.php');
 
 $userId = $_SESSION['user_id'];
-$orders = dbQuery("SELECT o.* FROM orders o JOIN payments p ON p.order_id = o.id WHERE o.user_id = ? AND p.status = 'completed' ORDER BY o.created_at DESC", [$userId]);
+$orders = dbQuery("SELECT * FROM orders WHERE user_id = ? ORDER BY created_at DESC", [$userId]);
 $ordersList = $orders ? $orders->fetch_all(MYSQLI_ASSOC) : [];
 ?>
 <?php include __DIR__ . '/../includes/header.php'; ?>
@@ -51,7 +51,6 @@ $ordersList = $orders ? $orders->fetch_all(MYSQLI_ASSOC) : [];
 
       <div style="font-size:0.85rem;color:var(--gray);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:16px;padding-top:16px;border-top:1px solid var(--border);">
         <span><i class="fas fa-calendar"></i> <?php echo date('M d, Y h:i A', strtotime($order['created_at'])); ?></span>
-        <span><i class="fas fa-money-bill-wave"></i> Total: <?php echo CURRENCY; ?><?php echo number_format($order['total'], 2); ?></span>
       </div>
     </div>
     <?php endforeach; ?>

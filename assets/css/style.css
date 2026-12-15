@@ -1168,49 +1168,6 @@ tr:hover td { background: rgba(255,107,53,0.03); }
   margin: 40px auto;
 }
 
-/* Payment */
-.payment-container {
-  max-width: 600px;
-  margin: 0 auto;
-  padding: 40px 20px;
-}
-
-.payment-card {
-  background: white;
-  border-radius: var(--radius-lg);
-  padding: 40px;
-  box-shadow: var(--shadow-lg);
-  text-align: center;
-}
-
-.payment-card h2 { margin-bottom: 8px; }
-.payment-card .amount { font-size: 2.5rem; font-weight: 800; color: var(--primary); margin: 20px 0; }
-
-.payment-methods {
-  display: flex;
-  gap: 16px;
-  justify-content: center;
-  margin: 30px 0;
-}
-
-.payment-method {
-  flex: 1;
-  padding: 20px;
-  border: 2px solid var(--border);
-  border-radius: var(--radius);
-  cursor: pointer;
-  transition: var(--transition);
-  text-align: center;
-}
-
-.payment-method:hover, .payment-method.active {
-  border-color: var(--primary);
-  background: rgba(255,107,53,0.05);
-}
-
-.payment-method i { font-size: 2rem; margin-bottom: 8px; color: var(--primary); }
-.payment-method span { display: block; font-weight: 500; }
-
 /* Features */
 .features-grid {
   display: grid;
@@ -1407,7 +1364,6 @@ tr:hover td { background: rgba(255,107,53,0.03); }
   .form-container { padding: 24px; margin: 20px 16px; }
   .cart-item { flex-wrap: wrap; }
   .cart-item-price { min-width: auto; }
-  .payment-methods { flex-direction: column; }
   .admin-container { flex-direction: column; }
   .admin-sidebar { width: 100%; padding: 16px; }
   .admin-sidebar a { padding: 10px 16px; }

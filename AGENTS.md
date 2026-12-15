@@ -8,7 +8,7 @@ A complete food ordering web application built with **HTML, CSS, JavaScript, PHP
 - **Restaurant Browsing** — Browse restaurants and view their menus
 - **Menu Items** — View food items with prices and ratings
 - **Shopping Cart** — Add items, update quantities, remove items (session-based)
-- **Checkout & Payment** — Place orders with multiple payment methods (PayPal, Stripe, Cash on Delivery)
+- **Order Placement** — Place orders directly from the cart (no payment gateway)
 - **Order Tracking** — Track order status (Pending → Preparing → Delivered)
 - **Admin Dashboard** — Manage restaurants, menu items, and orders with analytics charts
 - **Responsive Design** — Mobile-friendly UI with smooth animations
@@ -39,7 +39,6 @@ bitezy/
 │   ├── remove-from-cart.php
 │   ├── get-cart-count.php
 │   ├── place-order.php
-│   ├── process-payment.php
 │   └── delete-item.php
 ├── assets/
 │   ├── css/style.css   # All styles
@@ -55,8 +54,6 @@ bitezy/
 │   ├── cart.php        # Shopping cart
 │   ├── login.php       # User login
 │   ├── signup.php      # User registration
-│   ├── payment.php     # Payment page
-│   ├── payment-success.php
 │   ├── order-tracking.php
 │   └── logout.php
 ├── config.php          # App configuration & .env loading

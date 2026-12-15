@@ -21,7 +21,7 @@ $totalRestaurants = 0;
 $resResult = dbQuery("SELECT COUNT(*) as cnt FROM restaurants");
 if ($resResult) $totalRestaurants = $resResult->fetch_assoc()['cnt'];
 
-$recentOrders = dbQuery("SELECT o.*, u.name as user_name, p.status as payment_status FROM orders o JOIN users u ON o.user_id = u.id LEFT JOIN payments p ON p.order_id = o.id ORDER BY o.created_at DESC LIMIT 5");
+$recentOrders = dbQuery("SELECT o.*, u.name as user_name FROM orders o JOIN users u ON o.user_id = u.id ORDER BY o.created_at DESC LIMIT 5");
 $recentOrdersList = $recentOrders ? $recentOrders->fetch_all(MYSQLI_ASSOC) : [];
 
 $dailySales = [];
@@ -134,7 +134,6 @@ include __DIR__ . '/../includes/header.php';
               <th>Order #</th>
               <th>Customer</th>
               <th>Total</th>
-              <th>Payment</th>
               <th>Status</th>
               <th>Date</th>
             </tr>
@@ -145,13 +144,12 @@ include __DIR__ . '/../includes/header.php';
               <td><strong>#<?php echo $o['id']; ?></strong></td>
               <td><?php echo htmlspecialchars($o['user_name']); ?></td>
               <td><?php echo CURRENCY; ?><?php echo number_format($o['total'], 2); ?></td>
-              <td><span class="badge badge-<?php echo $o['payment_status'] === 'completed' ? 'success' : 'warning'; ?>"><?php echo $o['payment_status'] === 'completed' ? 'Paid' : 'Pending Payment'; ?></span></td>
               <td><span class="badge badge-<?php echo $o['status'] === 'delivered' ? 'success' : ($o['status'] === 'preparing' ? 'secondary' : 'primary'); ?>"><?php echo ucfirst($o['status']); ?></span></td>
               <td><?php echo date('M d, h:i A', strtotime($o['created_at'])); ?></td>
             </tr>
             <?php endforeach; ?>
             <?php if (empty($recentOrdersList)): ?>
-            <tr><td colspan="6" style="text-align:center;color:var(--gray);">No orders yet</td></tr>
+            <tr><td colspan="5" style="text-align:center;color:var(--gray);">No orders yet</td></tr></tr>
             <?php endif; ?>
           </tbody>
         </table>

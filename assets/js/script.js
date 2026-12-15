@@ -307,7 +307,7 @@ function placeOrder() {
       if (data.success) {
         showToast('Order placed successfully!', 'success');
         setTimeout(() => {
-          window.location.href = data.redirect || (BASE_URL + '/pages/payment.php?order_id=' + data.order_id);
+          window.location.href = data.redirect || (BASE_URL + '/pages/order-tracking.php');
         }, 1000);
       } else {
         showToast(data.message || 'Failed to place order', 'error');
@@ -320,43 +320,6 @@ function placeOrder() {
       btn.disabled = false;
       btn.innerHTML = 'Place Order';
     });
-}
-
-function confirmPayment(orderId) {
-  const btn = document.getElementById('pay-btn');
-  if (!btn) return;
-  btn.disabled = true;
-  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
-
-  const method = document.querySelector('.payment-method.active');
-  const paymentMethod = method ? method.dataset.method : 'paypal';
-
-  const formData = new FormData();
-  formData.append('order_id', orderId);
-  formData.append('method', paymentMethod);
-
-  fetch(BASE_URL + '/api/process-payment.php', {
-    method: 'POST',
-    body: formData
-  })
-  .then(r => r.json())
-  .then(data => {
-    if (data.success) {
-      showToast('Payment successful!', 'success');
-      setTimeout(() => {
-        window.location.href = data.redirect || (BASE_URL + '/pages/order-tracking.php');
-      }, 1000);
-    } else {
-      showToast(data.message || 'Payment failed', 'error');
-      btn.disabled = false;
-      btn.innerHTML = 'Pay Now';
-    }
-  })
-  .catch(() => {
-    showToast('Network error', 'error');
-    btn.disabled = false;
-    btn.innerHTML = 'Pay Now';
-  });
 }
 
 function deleteItem(type, id) {

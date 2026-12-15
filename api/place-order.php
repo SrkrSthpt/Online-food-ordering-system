@@ -41,4 +41,4 @@ foreach ($items as $it) {
 
 $_SESSION['cart'] = [];
 
-echo json_encode(['success' => true, 'message' => 'Order placed!', 'order_id' => $orderId, 'redirect' => SITE_URL . '/pages/payment.php?order_id=' . $orderId]);
+echo json_encode(['success' => true, 'message' => 'Order placed!', 'order_id' => $orderId, 'redirect' => SITE_URL . '/pages/order-tracking.php']);

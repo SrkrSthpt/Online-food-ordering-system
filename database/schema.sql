@@ -49,17 +49,6 @@ CREATE TABLE order_items (
   FOREIGN KEY (menu_item_id) REFERENCES menu_items(id) ON DELETE CASCADE
 );
 
-CREATE TABLE payments (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  order_id INT NOT NULL,
-  amount DECIMAL(10,2) NOT NULL,
-  method VARCHAR(50) DEFAULT 'paypal',
-  status ENUM('pending', 'completed', 'failed') DEFAULT 'pending',
-  transaction_id VARCHAR(255),
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE
-);
-
 -- Demo users (password: password)
 INSERT INTO users (name, email, password, role) VALUES
 ('Admin User', 'admin@bitezy.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'admin'),

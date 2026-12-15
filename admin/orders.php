@@ -8,7 +8,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_status'])) {
   redirect('/admin/orders.php');
 }
 
-$orders = dbQuery("SELECT o.*, u.name as user_name, p.status as payment_status FROM orders o JOIN users u ON o.user_id = u.id LEFT JOIN payments p ON p.order_id = o.id ORDER BY o.created_at DESC");
+$orders = dbQuery("SELECT o.*, u.name as user_name FROM orders o JOIN users u ON o.user_id = u.id ORDER BY o.created_at DESC");
 $ordersList = $orders ? $orders->fetch_all(MYSQLI_ASSOC) : [];
 
 include __DIR__ . '/../includes/header.php';
@@ -37,7 +37,6 @@ include __DIR__ . '/../includes/header.php';
               <th>Order #</th>
               <th>Customer</th>
               <th>Total</th>
-              <th>Payment</th>
               <th>Status</th>
               <th>Date</th>
               <th>Update</th>
@@ -49,7 +48,6 @@ include __DIR__ . '/../includes/header.php';
               <td><strong>#<?php echo $o['id']; ?></strong></td>
               <td><?php echo htmlspecialchars($o['user_name']); ?></td>
               <td><?php echo CURRENCY; ?><?php echo number_format($o['total'], 2); ?></td>
-              <td><span class="badge badge-<?php echo $o['payment_status'] === 'completed' ? 'success' : 'warning'; ?>"><?php echo $o['payment_status'] === 'completed' ? 'Paid' : 'Pending Payment'; ?></span></td>
               <td><span class="badge badge-<?php echo $o['status'] === 'delivered' ? 'success' : ($o['status'] === 'preparing' ? 'secondary' : 'primary'); ?>"><?php echo ucfirst($o['status']); ?></span></td>
               <td><?php echo date('M d, h:i A', strtotime($o['created_at'])); ?></td>
               <td>
